@@ -1,0 +1,70 @@
+/* ---------------- MOBILE FIRST ---------------- */
+body {
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    border: 2px solid #333;
+    border-radius: 0;
+    padding: 5px;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+/* ---------------- TABLET VIEW ---------------- */
+@media screen and (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+    }
+
+    .grid figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* ---------------- LARGE SCREEN VIEW ---------------- */
+@media screen and (min-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    figure {
+        border-radius: 0;
+    }
+
+    .grid figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* ---------------- PREFERS REDUCED MOTION ---------------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* ---------------- DARK MODE ---------------- */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #222;
+        color: #ffeb3b;
+        border-color: black;
+    }
+}
